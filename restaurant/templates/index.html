@@ -29,14 +29,6 @@
                         <li class="nav__item"><a href="#home" class="nav__link active-link">Home</a></li>
                         <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
                         <li class="nav__item"><a href="#services" class="nav__link">Services</a></li>
-                        <!-- <li class="nav__item"><a href="{{ url_for('login_page') }}" class="nav__link">Log in</a></li>
-                        <li class="nav__item"><a href="{{ url_for('register_page') }}" class="nav__link">Register</a></li> -->
-                        {% if current_user.is_authenticated %}
-                        <li class="nav__item"><a href="{{ url_for('logout') }}" class="nav__link">Log Out</a></li>
-                        {% else %}
-                        <li class="nav__item"><a href="{{ url_for('login_page') }}" class="nav__link">Log in</a></li>
-                        <li class="nav__item"><a href="{{ url_for('login_page') }}" class="nav__link">Register</a></li>
-                        {% endif %}
                         <li class="nav__item"><a href="#contact" class="nav__link">Contact us</a></li>
 
                         <li><i class='bx bx-moon change-theme' id="theme-button"></i></li>
@@ -58,8 +50,8 @@
                         <h1 class="home__title">Welcome!<br>Try our food</h1>
                         <h3 class="home__subtitle">Nothing brings people together like good food.</h3>
                         <a href="{{ url_for('menu_page') }}" class="button">View Menu</a>
-                        <a href="{{ url_for('table_page') }}" class="button">Reserve Table</a>
-                        <a href="{{ url_for('track_page') }}" class="button">Track Order</a>
+                        <a href="#" class="button">Reserve Table</a>
+                        <a href="#" class="button">Track Order</a>
                     </div>
                     
                     <img src="{{url_for('static', filename='styles/img/home.png')}}" alt = "" class="home__img">

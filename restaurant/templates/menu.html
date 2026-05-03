@@ -32,14 +32,7 @@
                     <li class="nav__item"><a href="{{ url_for('home_page' )}}" class="nav__link active-link">Home</a></li>
                     <li class="nav__item"><a href="index.html#about" class="nav__link">About</a></li>
                     <li class="nav__item"><a href="index.html#services" class="nav__link">Services</a></li>
-                    {% if current_user.is_authenticated %}
-                    <li class="nav__item"><a href="{{ url_for('logout') }}" class="nav__link">Log Out</a></li>
-                    {% else %}
-                    <li class="nav__item"><a href="{{ url_for('login_page') }}" class="nav__link">Log in</a></li>
-                    <li class="nav__item"><a href="{{ url_for('login_page') }}" class="nav__link">Register</a></li>
-                    {% endif %}
-                    <!-- <li class="nav__item"><a href="index.html#contact" class="nav__link">Contact us</a></li> -->
-                    <li class="nav__item"><a href="{{ url_for('cart_page') }}" class="cart__button"><i class='bx bx-cart-alt'></i></a></li>
+                    <li class="nav__item"><a href="index.html#contact" class="nav__link">Contact us</a></li>
 
                     <li><i class='bx bx-moon change-theme' id="theme-button"></i></li>
                 </ul>
@@ -88,11 +81,7 @@
             <span class = "menu_detail"> {{ item.description }} </span>
             <span class="menu__price">₹{{ item.price }}</span>
             <!-- <a href="#" class="button menu__button"><i class='bx bx-cart-alt'></i></a> -->
-            <form method = 'POST'>
-                {{ add_form.hidden_tag() }}
-                <input id="selected_item" name="selected_item" type="hidden" value="{{ item.name }}">
-                {{ add_form.submit(class = 'button menu__button') }}
-            </form>
+            <a href="#" class="button menu__button"><i class='bx bx-cart-alt'></i></a>
 
         </div>
         {% endfor %}
